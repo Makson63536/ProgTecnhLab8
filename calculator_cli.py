@@ -1,24 +1,30 @@
-"""Повышенное задание 4: CLI-калькулятор для запуска через Poetry."""
 import argparse
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Простой калькулятор")
-    parser.add_argument("operation", choices=("add", "sub", "mul", "div"))
-    parser.add_argument("a", type=float, help="первое число")
-    parser.add_argument("b", type=float, help="второе число")
-    args = parser.parse_args()
+def calculate(operation, first, second):
+    if operation == "add":
+        return first + second
+    if operation == "sub":
+        return first - second
+    if operation == "mul":
+        return first * second
+    if operation == "div":
+        if second == 0:
+            raise ValueError("на ноль делить нельзя")
+        return first / second
+    raise ValueError(f"неизвестная операция: {operation}")
 
-    if args.operation == "add":
-        result = args.a + args.b
-    elif args.operation == "sub":
-        result = args.a - args.b
-    elif args.operation == "mul":
-        result = args.a * args.b
-    else:
-        if args.b == 0:
-            parser.error("делить на ноль нельзя")
-        result = args.a / args.b
+
+def main():
+    parser = argparse.ArgumentParser(description="CLI-калькулятор")
+    parser.add_argument("operation", choices=("add", "sub", "mul", "div"))
+    parser.add_argument("first", type=float)
+    parser.add_argument("second", type=float)
+    args = parser.parse_args()
+    try:
+        result = calculate(args.operation, args.first, args.second)
+    except ValueError as error:
+        parser.error(str(error))
     print(f"Результат: {result:g}")
 
 

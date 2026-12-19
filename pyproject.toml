@@ -1,12 +1,13 @@
 [tool.poetry]
 name = "lab8-calculator"
 version = "1.0.0"
-description = "Простой CLI-калькулятор"
+description = "Простой CLI-калькулятор для лабораторной работы"
 authors = ["Makson63536"]
 packages = [{ include = "calculator_cli.py" }]
 
 [tool.poetry.dependencies]
 python = ">=3.9,<4.0"
+requests = ">=2.32,<3"
 
 [tool.poetry.scripts]
 labcalc = "calculator_cli:main"
